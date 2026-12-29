@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "@fontsource/archivo": "^5.3.1",
+    "@vercel/analytics": "^2.0.1",
+    "canvas-confetti": "^1.9.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  },
+  "name": "lockedin",
+  "private": true,
+  "scripts": { "build": "tsc -b && vite build", "dev": "vite", "preview": "vite preview" },
+  "type": "module",
+  "version": "1.0.0"
+}
