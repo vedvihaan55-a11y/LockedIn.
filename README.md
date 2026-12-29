@@ -1,4 +1,4 @@
-# Hanko 🔴
+# Kliqx 🟣
 
 Plan your day in tiles.
 
