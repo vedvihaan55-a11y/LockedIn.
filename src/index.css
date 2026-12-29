@@ -8,17 +8,17 @@ html, body { overflow-x: clip; }
 body {
   font-family: "Archivo", sans-serif; color: #f2f2e9; background: #0a0a0a;
   background-image:
-    linear-gradient(rgba(190,242,100,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(190,242,100,.045) 1px, transparent 1px);
+    linear-gradient(rgba(255,39,40,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,39,40,.05) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 * { -webkit-tap-highlight-color: transparent; }
 button { transition: transform .15s ease, background-color .2s ease, opacity .3s ease, filter .3s ease; cursor: pointer; }
 button:active { transform: scale(.97); }
-input:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid #bef264; outline-offset: 2px; }
-::selection { background: #bef264; color: #0a0a0a; }
+input:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid #ff2728; outline-offset: 2px; }
+::selection { background: #ff2728; color: #efeee9; }
 .tile { transition: opacity .45s ease, filter .45s ease, box-shadow .45s ease; }
 .dimmed { opacity: .32; filter: blur(2px) saturate(.5); pointer-events: none; }
-@keyframes li-pop { 0%{transform:scale(.97);opacity:0} 100%{transform:scale(1);opacity:1} }
-.li-pop { animation: li-pop .4s cubic-bezier(.22,1,.36,1) both; }
+@keyframes do-pop { 0%{transform:scale(.97);opacity:0} 100%{transform:scale(1);opacity:1} }
+.do-pop { animation: do-pop .4s cubic-bezier(.22,1,.36,1) both; }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important} }

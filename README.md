@@ -1,6 +1,6 @@
-# LockedIn 🔒
+# Hanko 🔴
 
-Lock in. Plan the day.
+Plan your day in tiles.
 
 A bento-grid planner: Pomodoro timer, to-do list, today time-blocks, habits, weekly goals, notes and focus stats — all on one board. Computer-first, saves on your device.
 

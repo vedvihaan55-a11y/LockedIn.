@@ -35,8 +35,8 @@ function load(): State {
   } catch { return seed }
 }
 
-const LIME = '#bef264'
-const tile = 'tile rounded-[22px] bg-[#151515] border border-white/10 p-5 li-pop'
+const SUN = '#ff2728'
+const tile = 'tile rounded-[22px] bg-[#151515] border border-white/10 p-5 do-pop'
 const h = 'text-[11px] font-black uppercase tracking-[.18em] text-white/50'
 const input = 'w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-base placeholder:text-white/30'
 
@@ -86,7 +86,7 @@ export default function App() {
 
   function finish() {
     setRunning(false)
-    confetti({ particleCount: 90, spread: 75, origin: { y: 0.35 }, colors: [LIME, '#f2f2e9', '#65a30d'] })
+    confetti({ particleCount: 90, spread: 75, origin: { y: 0.35 }, colors: [SUN, '#efeee9', '#7a0000'] })
     if (mode === 'focus') {
       const tk = todayKey()
       setS(p => {
@@ -98,7 +98,7 @@ export default function App() {
       setDots(d => (d + 1) % 5)
       setMode('break'); setLeft(5 * 60); setNotice('Session done 🔥 Take 5.')
     } else {
-      setMode('focus'); setLeft(preset * 60); setNotice('Break over. Lock back in 🔒')
+      setMode('focus'); setLeft(preset * 60); setNotice('Break over. Back to it 🎯')
     }
   }
 
@@ -132,8 +132,8 @@ export default function App() {
     <div className="min-h-screen max-w-[1440px] mx-auto px-4 sm:px-6 py-5">
       <header className="flex flex-wrap items-end justify-between gap-3 mb-5">
         <div>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight">🔒 LOCKED<span style={{ color: LIME }}>IN</span></h1>
-          <p className="text-white/60 font-semibold mt-1">Lock in. Plan the day. 🎯</p>
+          <h1 className="text-4xl sm:text-5xl font-black tracking-tight flex items-center gap-3"><span aria-hidden="true" className="inline-flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 rounded-xl text-[#efeee9] text-2xl sm:text-3xl shadow-[4px_4px_0_rgba(255,39,40,0.35)]" style={{ background: SUN }}>H</span>ANKO</h1>
+          <p className="text-white/60 font-semibold mt-1">Plan your day in tiles. 🎯</p>
         </div>
         <div className="text-right">
           <p className="font-bold">{dateLine}</p>
@@ -144,15 +144,15 @@ export default function App() {
       <main className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {/* Pomodoro hero */}
         <section className={`${tile} md:col-span-2 md:row-span-2 flex flex-col items-center justify-center text-center`}
-          style={running && mode === 'focus' ? { boxShadow: `0 0 0 2px ${LIME}, 0 0 44px rgba(190,242,100,.35)` } : undefined}>
-          <p className={h}>{mode === 'focus' ? '🍅 Pomodoro' : '☕ Break'} {running && mode === 'focus' ? '· 🔒 LOCKED IN' : ''}</p>
+          style={running && mode === 'focus' ? { boxShadow: `0 0 0 2px ${SUN}, 0 0 44px rgba(255,39,40,.38)` } : undefined}>
+          <p className={h}>{mode === 'focus' ? '🍅 Pomodoro' : '☕ Break'} {running && mode === 'focus' ? '· 🔴 HANKO MODE' : ''}</p>
           <input value={s.focusTask} onChange={e => setS(p => ({ ...p, focusTask: e.target.value }))}
             placeholder="What are you focusing on?" aria-label="Focus task"
-            className="mt-3 w-full max-w-sm bg-transparent text-center text-lg font-bold placeholder:text-white/30 border-b border-white/15 focus:border-[#bef264] outline-none py-1" />
+            className="mt-3 w-full max-w-sm bg-transparent text-center text-lg font-bold placeholder:text-white/30 border-b border-white/15 focus:border-[#ff2728] outline-none py-1" />
           <div className="relative my-4">
             <svg width="210" height="210" viewBox="0 0 210 210" className="-rotate-90">
               <circle cx="105" cy="105" r="84" fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="12" />
-              <circle cx="105" cy="105" r="84" fill="none" stroke={mode === 'focus' ? LIME : '#7fc8d8'} strokeWidth="12"
+              <circle cx="105" cy="105" r="84" fill="none" stroke={mode === 'focus' ? SUN : '#7fc8d8'} strokeWidth="12"
                 strokeLinecap="round" strokeDasharray={ring} strokeDashoffset={ring * (1 - left / total)} />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center text-5xl font-black tabular-nums">{mm}:{ss}</div>
@@ -161,7 +161,7 @@ export default function App() {
             {[15, 25, 45].map(m => (
               <button key={m} onClick={() => pickPreset(m)}
                 className="px-4 py-2 rounded-full font-extrabold min-h-[44px]"
-                style={preset === m && mode === 'focus' ? { background: LIME, color: '#0a0a0a' } : { background: 'rgba(255,255,255,.08)' }}>
+                style={preset === m && mode === 'focus' ? { background: SUN, color: '#efeee9' } : { background: 'rgba(255,255,255,.08)' }}>
                 {m}m
               </button>
             ))}
@@ -169,17 +169,17 @@ export default function App() {
           <div className="flex items-center gap-2 flex-wrap justify-center">
             <button onClick={() => { setLeft(0); finish() }} className="px-4 py-2.5 rounded-full bg-white/10 font-bold min-h-[44px]">Finish</button>
             <button onClick={() => setRunning(r => !r)}
-              className="px-7 py-2.5 rounded-full font-black text-lg min-h-[48px]" style={{ background: LIME, color: '#0a0a0a' }}>
-              {running ? '⏸ Pause' : mode === 'focus' ? '🔒 Lock in' : '☕ Start break'}
+              className="px-7 py-2.5 rounded-full font-black text-lg min-h-[48px]" style={{ background: SUN, color: '#efeee9' }}>
+              {running ? '⏸ Pause' : mode === 'focus' ? '🎯 Start focus' : '☕ Start break'}
             </button>
             <button onClick={() => { setRunning(false); setMode('focus'); setLeft(preset * 60) }}
               className="px-4 py-2.5 rounded-full bg-white/10 font-bold min-h-[44px]">Reset</button>
           </div>
           <p className="mt-3 text-white/50 text-sm" aria-label={`${dots} of 4 sessions`}>
-            {[0, 1, 2, 3].map(i => <span key={i} style={{ color: i < dots ? LIME : 'rgba(255,255,255,.25)' }}>● </span>)}
+            {[0, 1, 2, 3].map(i => <span key={i} style={{ color: i < dots ? SUN : 'rgba(255,255,255,.25)' }}>● </span>)}
             <span className="ml-1">4 = long break · Space = start/pause</span>
           </p>
-          {notice && <p className="mt-2 font-bold" style={{ color: LIME }}>{notice}</p>}
+          {notice && <p className="mt-2 font-bold" style={{ color: SUN }}>{notice}</p>}
         </section>
 
         {/* To-do */}
@@ -194,7 +194,7 @@ export default function App() {
               className="bg-black/50 border border-white/15 rounded-xl px-2 text-base min-h-[44px]">
               <option value="high">🔴</option><option value="med">🟡</option><option value="low">🔵</option>
             </select>
-            <button className="px-4 rounded-xl font-black min-h-[44px]" style={{ background: LIME, color: '#0a0a0a' }}>Add</button>
+            <button className="px-4 rounded-xl font-black min-h-[44px]" style={{ background: SUN, color: '#efeee9' }}>Add</button>
           </form>
           <ul className="mt-3 space-y-1.5 max-h-[330px] overflow-auto pr-1">
             {sortedTodos.map(t => (
@@ -202,7 +202,7 @@ export default function App() {
                 <button aria-label={t.done ? 'Mark not done' : 'Mark done'}
                   onClick={() => setS(p => ({ ...p, todos: p.todos.map(x => x.id === t.id ? { ...x, done: !x.done } : x) }))}
                   className="w-7 h-7 shrink-0 rounded-lg border-2 font-black flex items-center justify-center"
-                  style={t.done ? { background: LIME, borderColor: LIME, color: '#0a0a0a' } : { borderColor: 'rgba(255,255,255,.35)' }}>
+                  style={t.done ? { background: SUN, borderColor: SUN, color: '#efeee9' } : { borderColor: 'rgba(255,255,255,.35)' }}>
                   {t.done ? '✓' : ''}
                 </button>
                 <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: priDot[t.pri] }} />
@@ -236,13 +236,13 @@ export default function App() {
         <section className={`${tile} md:col-span-2${dim}`}>
           <p className={h}>🗓️ Today · time-blocks</p>
           <div className="mt-3 h-3 rounded-full bg-black/60 overflow-hidden" role="progressbar" aria-valuenow={capacity} aria-valuemin={0} aria-valuemax={100} aria-label="Day capacity">
-            <div className="h-full rounded-full" style={{ width: `${capacity}%`, background: capacity > 100 ? '#f87171' : LIME }} />
+            <div className="h-full rounded-full" style={{ width: `${capacity}%`, background: capacity > 100 ? '#f87171' : SUN }} />
           </div>
           <p className="text-xs text-white/50 mt-1.5 font-semibold">{Math.round(blockMinsTotal / 60 * 10) / 10}h blocked of 8h {capacity >= 100 ? '· day is FULL 😤' : ''}</p>
           <ul className="mt-3 space-y-1.5 max-h-[180px] overflow-auto pr-1">
             {[...s.blocks].sort((a, b) => a.time.localeCompare(b.time)).map(b => (
               <li key={b.id} className="flex items-center gap-2.5 bg-black/40 rounded-xl px-3 py-2">
-                <span className="font-black tabular-nums" style={{ color: LIME }}>{b.time}</span>
+                <span className="font-black tabular-nums" style={{ color: SUN }}>{b.time}</span>
                 <span className="flex-1 font-semibold break-words">{b.text}</span>
                 <span className="text-white/40 text-sm font-bold">{b.mins}m</span>
                 <button aria-label={`Delete block ${b.text}`}
@@ -262,7 +262,7 @@ export default function App() {
               className="bg-black/50 border border-white/15 rounded-xl px-2 text-base min-h-[44px]">
               {[30, 60, 90, 120].map(m => <option key={m} value={m}>{m}m</option>)}
             </select>
-            <button className="px-4 rounded-xl font-black min-h-[44px]" style={{ background: LIME, color: '#0a0a0a' }}>Block it</button>
+            <button className="px-4 rounded-xl font-black min-h-[44px]" style={{ background: SUN, color: '#efeee9' }}>Block it</button>
           </form>
         </section>
 
@@ -272,7 +272,7 @@ export default function App() {
           <div className="grid grid-cols-[1fr_repeat(7,34px)_36px] items-center gap-1 mt-3 text-center text-[11px] font-black text-white/40">
             <span className="text-left">HABIT</span>
             {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
-              <span key={i} style={i === dow ? { color: LIME } : undefined}>{d}</span>
+              <span key={i} style={i === dow ? { color: SUN } : undefined}>{d}</span>
             ))}<span />
           </div>
           <ul className="space-y-1.5 mt-1 max-h-[180px] overflow-auto pr-1">
@@ -283,7 +283,7 @@ export default function App() {
                   <button key={i} aria-label={`${hb.name} day ${i + 1} ${on ? 'done' : 'not done'}`}
                     onClick={() => setS(p => ({ ...p, habits: p.habits.map(x => x.id === hb.id ? { ...x, days: x.days.map((d, j) => j === i ? !d : d) } : x) }))}
                     className="w-[30px] h-[30px] mx-auto rounded-full border-2 font-black text-sm flex items-center justify-center"
-                    style={on ? { background: LIME, borderColor: LIME, color: '#0a0a0a' } : { borderColor: i === dow ? LIME : 'rgba(255,255,255,.3)' }}>
+                    style={on ? { background: SUN, borderColor: SUN, color: '#efeee9' } : { borderColor: i === dow ? SUN : 'rgba(255,255,255,.3)' }}>
                     {on ? '✓' : ''}
                   </button>
                 ))}
@@ -298,7 +298,7 @@ export default function App() {
             setS(p => ({ ...p, habits: [...p.habits, { id: uid(), name: habitText.trim(), days: [false, false, false, false, false, false, false] }] })); setHabitText('')
           }}>
             <input value={habitText} onChange={e => setHabitText(e.target.value)} placeholder="New habit…" aria-label="New habit" className={input} />
-            <button className="px-4 rounded-xl font-black min-h-[44px]" style={{ background: LIME, color: '#0a0a0a' }}>Add</button>
+            <button className="px-4 rounded-xl font-black min-h-[44px]" style={{ background: SUN, color: '#efeee9' }}>Add</button>
           </form>
         </section>
 
@@ -308,7 +308,7 @@ export default function App() {
             <div className="relative shrink-0">
               <svg width="92" height="92" viewBox="0 0 92 92" className="-rotate-90">
                 <circle cx="46" cy="46" r="38" fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="9" />
-                <circle cx="46" cy="46" r="38" fill="none" stroke={LIME} strokeWidth="9" strokeLinecap="round"
+                <circle cx="46" cy="46" r="38" fill="none" stroke={SUN} strokeWidth="9" strokeLinecap="round"
                   strokeDasharray={2 * Math.PI * 38} strokeDashoffset={2 * Math.PI * 38 * (1 - goalAvg / 100)} />
               </svg>
               <div className="absolute inset-0 flex items-center justify-center font-black">{goalAvg}%</div>
@@ -323,14 +323,14 @@ export default function App() {
               <li key={g.id} className="bg-black/40 rounded-xl px-3 py-2.5">
                 <div className="flex items-center gap-2">
                   <span className="flex-1 font-semibold break-words">{g.text}</span>
-                  <span className="font-black" style={{ color: LIME }}>{g.pct}%</span>
+                  <span className="font-black" style={{ color: SUN }}>{g.pct}%</span>
                   <button aria-label={`Delete goal ${g.text}`}
                     onClick={() => setS(p => ({ ...p, goals: p.goals.filter(x => x.id !== g.id) }))}
                     className="px-2 py-1 rounded-lg bg-white/10 min-h-[32px]">✕</button>
                 </div>
                 <input type="range" min={0} max={100} step={5} value={g.pct} aria-label={`Progress for ${g.text}`}
                   onChange={e => setS(p => ({ ...p, goals: p.goals.map(x => x.id === g.id ? { ...x, pct: Number(e.target.value) } : x) }))}
-                  className="w-full mt-1.5 accent-[#bef264] min-h-[28px]" />
+                  className="w-full mt-1.5 accent-[#ff2728] min-h-[28px]" />
               </li>
             ))}
           </ul>
@@ -339,7 +339,7 @@ export default function App() {
             setS(p => ({ ...p, goals: [...p.goals, { id: uid(), text: goalText.trim(), pct: 0 }] })); setGoalText('')
           }}>
             <input value={goalText} onChange={e => setGoalText(e.target.value)} placeholder="New goal…" aria-label="New goal" className={input} />
-            <button className="px-4 rounded-xl font-black min-h-[44px]" style={{ background: LIME, color: '#0a0a0a' }}>Add</button>
+            <button className="px-4 rounded-xl font-black min-h-[44px]" style={{ background: SUN, color: '#efeee9' }}>Add</button>
           </form>
         </section>
 
@@ -354,8 +354,8 @@ export default function App() {
       </main>
 
       <footer className="mt-6 pb-4 text-center text-sm text-white/50 font-semibold space-y-1">
-        <p>From the same creator as <a className="underline decoration-[#bef264] underline-offset-4 text-white/80" href="https://yearcompleted.vercel.app">YearCompleted</a> 🎴</p>
-        <p>Made by MiniFlux — <a className="underline decoration-[#bef264] underline-offset-4 text-white/80" href="https://linktr.ee/MiniFlux">linktr.ee/MiniFlux</a></p>
+        <p>From the same creator as <a className="underline decoration-[#ff2728] underline-offset-4 text-white/80" href="https://yearcompleted.vercel.app">YearCompleted</a> 🎴</p>
+        <p>Made by MiniFlux — <a className="underline decoration-[#ff2728] underline-offset-4 text-white/80" href="https://linktr.ee/MiniFlux">linktr.ee/MiniFlux</a></p>
       </footer>
     </div>
   )
