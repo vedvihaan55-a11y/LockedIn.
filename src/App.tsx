@@ -35,7 +35,7 @@ function load(): State {
   } catch { return seed }
 }
 
-const SUN = '#8b5cf6'
+const SUN = '#ff2728'
 const tile = 'tile rounded-[22px] bg-[#151515] border border-white/10 p-5 do-pop'
 const h = 'text-[11px] font-black uppercase tracking-[.18em] text-white/50'
 const input = 'w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-base placeholder:text-white/30'
@@ -86,7 +86,7 @@ export default function App() {
 
   function finish() {
     setRunning(false)
-    confetti({ particleCount: 90, spread: 75, origin: { y: 0.35 }, colors: [SUN, '#efeee9', '#4c1d95'] })
+    confetti({ particleCount: 90, spread: 75, origin: { y: 0.35 }, colors: [SUN, '#efeee9', '#7a0000'] })
     if (mode === 'focus') {
       const tk = todayKey()
       setS(p => {
@@ -132,7 +132,7 @@ export default function App() {
     <div className="min-h-screen max-w-[1440px] mx-auto px-4 sm:px-6 py-5">
       <header className="flex flex-wrap items-end justify-between gap-3 mb-5">
         <div>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight flex items-center gap-3"><span aria-hidden="true" className="inline-flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 rounded-xl text-[#efeee9] text-2xl sm:text-3xl shadow-[4px_4px_0_rgba(139,92,246,0.35)]" style={{ background: SUN }}>K</span>LIQX</h1>
+          <h1 className="text-4xl sm:text-5xl font-black tracking-tight flex items-center gap-3"><span aria-hidden="true" className="inline-flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 rounded-xl text-[#efeee9] text-2xl sm:text-3xl shadow-[4px_4px_0_rgba(255,39,40,0.35)]" style={{ background: SUN }}>H</span>ANKO</h1>
           <p className="text-white/60 font-semibold mt-1">Plan your day in tiles. 🎯</p>
         </div>
         <div className="text-right">
@@ -144,11 +144,11 @@ export default function App() {
       <main className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {/* Pomodoro hero */}
         <section className={`${tile} md:col-span-2 md:row-span-2 flex flex-col items-center justify-center text-center`}
-          style={running && mode === 'focus' ? { boxShadow: `0 0 0 2px ${SUN}, 0 0 44px rgba(139,92,246,.38)` } : undefined}>
-          <p className={h}>{mode === 'focus' ? '🍅 Pomodoro' : '☕ Break'} {running && mode === 'focus' ? '· 🟣 KLIQX MODE' : ''}</p>
+          style={running && mode === 'focus' ? { boxShadow: `0 0 0 2px ${SUN}, 0 0 44px rgba(255,39,40,.38)` } : undefined}>
+          <p className={h}>{mode === 'focus' ? '🍅 Pomodoro' : '☕ Break'} {running && mode === 'focus' ? '· 🔴 HANKO MODE' : ''}</p>
           <input value={s.focusTask} onChange={e => setS(p => ({ ...p, focusTask: e.target.value }))}
             placeholder="What are you focusing on?" aria-label="Focus task"
-            className="mt-3 w-full max-w-sm bg-transparent text-center text-lg font-bold placeholder:text-white/30 border-b border-white/15 focus:border-[#8b5cf6] outline-none py-1" />
+            className="mt-3 w-full max-w-sm bg-transparent text-center text-lg font-bold placeholder:text-white/30 border-b border-white/15 focus:border-[#ff2728] outline-none py-1" />
           <div className="relative my-4">
             <svg width="210" height="210" viewBox="0 0 210 210" className="-rotate-90">
               <circle cx="105" cy="105" r="84" fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="12" />
@@ -330,7 +330,7 @@ export default function App() {
                 </div>
                 <input type="range" min={0} max={100} step={5} value={g.pct} aria-label={`Progress for ${g.text}`}
                   onChange={e => setS(p => ({ ...p, goals: p.goals.map(x => x.id === g.id ? { ...x, pct: Number(e.target.value) } : x) }))}
-                  className="w-full mt-1.5 accent-[#8b5cf6] min-h-[28px]" />
+                  className="w-full mt-1.5 accent-[#ff2728] min-h-[28px]" />
               </li>
             ))}
           </ul>
@@ -354,8 +354,8 @@ export default function App() {
       </main>
 
       <footer className="mt-6 pb-4 text-center text-sm text-white/50 font-semibold space-y-1">
-        <p>From the same creator as <a className="underline decoration-[#8b5cf6] underline-offset-4 text-white/80" href="https://yearcompleted.vercel.app">YearCompleted</a> 🎴</p>
-        <p>Made by MiniFlux — <a className="underline decoration-[#8b5cf6] underline-offset-4 text-white/80" href="https://linktr.ee/MiniFlux">linktr.ee/MiniFlux</a></p>
+        <p>From the same creator as <a className="underline decoration-[#ff2728] underline-offset-4 text-white/80" href="https://yearcompleted.vercel.app">YearCompleted</a> 🎴</p>
+        <p>Made by MiniFlux — <a className="underline decoration-[#ff2728] underline-offset-4 text-white/80" href="https://linktr.ee/MiniFlux">linktr.ee/MiniFlux</a></p>
       </footer>
     </div>
   )
